@@ -1,0 +1,1971 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DentalCapt Bizkaia | Captación de pacientes para clínicas dentales</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0d1b2e;
+      --card: rgba(255,255,255,.07);
+      --card-strong: rgba(255,255,255,.11);
+      --text: #f4f7fb;
+      --muted: #b8c5d6;
+      --blue: #55b7ff;
+      --cyan: #7ee7d9;
+      --green: #8ef2b6;
+      --white: #ffffff;
+      --border: rgba(255,255,255,.14);
+      --shadow: 0 24px 70px rgba(0,0,0,.35);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(85,183,255,.25), transparent 34%),
+        radial-gradient(circle at top right, rgba(126,231,217,.16), transparent 28%),
+        linear-gradient(180deg, #07111f 0%, #0a1628 45%, #07111f 100%);
+      color: var(--text);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(7,17,31,.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: grid;
+      place-items: center;
+      color: #07111f;
+      font-weight: 900;
+      box-shadow: 0 10px 30px rgba(85,183,255,.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      transition: .2s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #06101d;
+      box-shadow: 0 16px 40px rgba(85,183,255,.24);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.08);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .hero {
+      padding: 86px 0 52px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(126,231,217,.12);
+      border: 1px solid rgba(126,231,217,.28);
+      color: #d8fffa;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 7px rgba(142,242,182,.12);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 6vw, 74px);
+      line-height: .94;
+      letter-spacing: -.07em;
+    }
+
+    .gradient {
+      background: linear-gradient(135deg, #fff 5%, var(--blue) 50%, var(--cyan));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.6;
+      margin: 26px 0 30px;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .proof-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .mini-stat {
+      padding: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.055);
+      border-radius: 20px;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 24px;
+      letter-spacing: -.04em;
+    }
+
+    .mini-stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .demo-card {
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.055)),
+        rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .demo-top {
+      display: flex;
+      gap: 8px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.28); }
+
+    .mockup {
+      padding: 24px;
+    }
+
+    .gbp-card {
+      background: #f9fbff;
+      color: #112033;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.18);
+    }
+
+    .clinic-img {
+      height: 145px;
+      border-radius: 18px;
+      background:
+        linear-gradient(rgba(7,17,31,.05), rgba(7,17,31,.25)),
+        url("https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1200&q=80");
+      background-size: cover;
+      background-position: center;
+      margin-bottom: 18px;
+    }
+
+    .stars {
+      color: #f6b51e;
+      letter-spacing: 1px;
+      font-weight: 900;
+    }
+
+    .gbp-card h3 {
+      margin: 8px 0 6px;
+      font-size: 24px;
+      letter-spacing: -.04em;
+    }
+
+    .gbp-card p {
+      color: #4f6073;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .map-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .map-buttons div {
+      background: #edf5ff;
+      color: #1262a4;
+      border-radius: 12px;
+      padding: 10px;
+      font-weight: 800;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .kicker {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 900;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(32px, 4.5vw, 54px);
+      letter-spacing: -.06em;
+      line-height: 1;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.16);
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      letter-spacing: -.04em;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: rgba(85,183,255,.13);
+      border: 1px solid rgba(85,183,255,.25);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .step {
+      background: rgba(255,255,255,.065);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      min-height: 160px;
+      position: relative;
+    }
+
+    .step-number {
+      color: var(--cyan);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .step strong {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .before-after {
+      display: grid;
+      gap: 16px;
+    }
+
+    .ba-card {
+      border-radius: 26px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.055);
+    }
+
+    .ba-card.after {
+      background: linear-gradient(135deg, rgba(85,183,255,.17), rgba(126,231,217,.10));
+      border-color: rgba(126,231,217,.28);
+    }
+
+    .ba-card h3 { margin: 0 0 14px; }
+
+    ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    li { margin: 9px 0; }
+
+    .demo-panel {
+      background: #f7fbff;
+      color: #0a1628;
+      border-radius: 32px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .demo-panel h3 {
+      font-size: 28px;
+      letter-spacing: -.05em;
+      margin: 0 0 18px;
+    }
+
+    .lead-box {
+      border: 1px solid #d9e7f5;
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+
+    .lead-box strong { display: block; }
+    .lead-box span { color: #63758a; font-size: 14px; }
+
+    .tag {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #e9f7f5;
+      color: #087b71;
+      font-weight: 900;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      padding: 28px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.065);
+      position: relative;
+    }
+
+    .price-card.featured {
+      background: linear-gradient(180deg, rgba(85,183,255,.18), rgba(255,255,255,.07));
+      border-color: rgba(85,183,255,.38);
+      transform: translateY(-10px);
+    }
+
+    .badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--green);
+      color: #07111f;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .price-card h3 { margin: 0 0 10px; font-size: 24px; }
+
+    .price {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -.06em;
+      margin: 14px 0;
+    }
+
+    .price small {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0;
+      font-weight: 700;
+    }
+
+    .cta {
+      text-align: center;
+      background:
+        radial-gradient(circle at center top, rgba(85,183,255,.24), transparent 35%),
+        rgba(255,255,255,.055);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 82px 0;
+    }
+
+    .cta h2 {
+      max-width: 820px;
+      margin: 0 auto 20px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto 30px;
+      font-size: 19px;
+      line-height: 1.55;
+    }
+
+    footer {
+      padding: 34px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+
+    .showcase-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .tab-pill {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.065);
+      border-radius: 999px;
+      padding: 12px 14px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .visual-window {
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: rgba(255,255,255,.065);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.25);
+    }
+
+    .visual-body {
+      padding: 20px;
+    }
+
+    .mini-landing {
+      background: #f7fbff;
+      color: #081526;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .mini-hero {
+      min-height: 250px;
+      padding: 26px;
+      background:
+        linear-gradient(90deg, rgba(7,17,31,.84), rgba(7,17,31,.35)),
+        url("https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .mini-hero h4 {
+      font-size: 31px;
+      line-height: 1;
+      letter-spacing: -.06em;
+      margin: 0 0 10px;
+      max-width: 420px;
+    }
+
+    .mini-hero p {
+      margin: 0 0 18px;
+      color: rgba(255,255,255,.82);
+      max-width: 420px;
+    }
+
+    .mini-cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mini-cta {
+      padding: 10px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #06101d;
+    }
+
+    .mini-cta.light {
+      background: rgba(255,255,255,.18);
+      color: white;
+      border: 1px solid rgba(255,255,255,.35);
+    }
+
+    .mini-sections {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .mini-section {
+      background: white;
+      border: 1px solid #dfeaf5;
+      border-radius: 16px;
+      padding: 13px;
+      font-size: 12px;
+      color: #526276;
+    }
+
+    .mini-section strong {
+      display: block;
+      color: #081526;
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+
+    .ad-preview {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 22px;
+      padding: 18px;
+      border: 1px solid #d9e3ef;
+    }
+
+    .google-label {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+
+    .ad-title {
+      color: #1a0dab;
+      font-size: 20px;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .ad-url {
+      color: #188038;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .ad-copy {
+      color: #374151;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .ad-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .ad-links div {
+      background: #f1f5f9;
+      border-radius: 11px;
+      padding: 9px;
+      color: #1a0dab;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .meta-phone {
+      max-width: 330px;
+      margin: 0 auto;
+      background: #0b1220;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 34px;
+      padding: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.35);
+    }
+
+    .phone-screen {
+      background: #f8fafc;
+      color: #111827;
+      border-radius: 26px;
+      overflow: hidden;
+    }
+
+    .ig-top {
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 900;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .ad-image {
+      height: 220px;
+      background:
+        linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.38)),
+        url("https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=80");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .ig-content {
+      padding: 14px;
+    }
+
+    .sponsored {
+      color: #64748b;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+
+    .ig-content strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .ig-content p {
+      color: #475569;
+      margin: 0 0 12px;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .ig-button {
+      background: #1877f2;
+      color: white;
+      text-align: center;
+      border-radius: 9px;
+      padding: 10px;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .form-mock {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 24px;
+      padding: 22px;
+      border: 1px solid #d9e3ef;
+    }
+
+    .form-mock h4 {
+      margin: 0 0 8px;
+      font-size: 23px;
+      letter-spacing: -.04em;
+    }
+
+    .form-mock p {
+      color: #64748b;
+      margin: 0 0 16px;
+      font-size: 14px;
+    }
+
+    .field {
+      border: 1px solid #dbe5ef;
+      border-radius: 13px;
+      padding: 12px 13px;
+      color: #64748b;
+      margin-bottom: 10px;
+      font-size: 14px;
+      background: #f8fafc;
+    }
+
+    .form-button {
+      background: linear-gradient(135deg, #1d8fff, #21d4c2);
+      color: #04111f;
+      text-align: center;
+      border-radius: 13px;
+      padding: 13px;
+      font-weight: 900;
+      margin-top: 12px;
+    }
+
+    .crm-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      overflow-x: auto;
+    }
+
+    .crm-col {
+      min-width: 165px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
+    }
+
+    .crm-col h4 {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .crm-card {
+      background: rgba(255,255,255,.10);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .crm-card strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .crm-card span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+
+    .comms-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .email-mock {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid #d9e3ef;
+    }
+
+    .email-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid #e5e7eb;
+      background: #f8fafc;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .email-body {
+      padding: 22px;
+    }
+
+    .email-body h4 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      letter-spacing: -.04em;
+      color: #081526;
+    }
+
+    .email-body p {
+      color: #475569;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .email-button {
+      display: inline-block;
+      background: linear-gradient(135deg, #1d8fff, #21d4c2);
+      color: #04111f;
+      border-radius: 999px;
+      padding: 11px 15px;
+      font-weight: 900;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .sequence {
+      display: grid;
+      gap: 12px;
+    }
+
+    .sequence-item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 14px;
+      align-items: start;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.065);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .sequence-time {
+      color: var(--cyan);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .sequence-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .sequence-item span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .whatsapp-mock {
+      background: #e8f5e9;
+      color: #111827;
+      border-radius: 24px;
+      padding: 18px;
+      border: 1px solid #d0e6d2;
+    }
+
+    .wa-bubble {
+      background: #ffffff;
+      border-radius: 18px 18px 18px 4px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      color: #263238;
+      font-size: 14px;
+      line-height: 1.4;
+      box-shadow: 0 8px 18px rgba(0,0,0,.06);
+    }
+
+    .wa-bubble.green {
+      background: #d9fdd3;
+      border-radius: 18px 18px 4px 18px;
+      margin-left: 28px;
+    }
+
+
+    .crm-dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .crm-sidebar {
+      display: grid;
+      gap: 12px;
+    }
+
+    .crm-kpi {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.075);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .crm-kpi strong {
+      display: block;
+      font-size: 30px;
+      letter-spacing: -.06em;
+    }
+
+    .crm-kpi span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .crm-patient-card {
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(85,183,255,.16), rgba(126,231,217,.08));
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .crm-patient-card h4 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      letter-spacing: -.04em;
+    }
+
+    .crm-patient-card p {
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .crm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .crm-action {
+      background: rgba(255,255,255,.10);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .crm-timeline {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.055);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .timeline-row:last-child {
+      border-bottom: 0;
+    }
+
+    .timeline-time {
+      color: var(--cyan);
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .timeline-main strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .timeline-main span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .timeline-status {
+      border-radius: 999px;
+      padding: 6px 9px;
+      background: rgba(142,242,182,.12);
+      color: #bfffd5;
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .booking-demo {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .booking-card {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 24px;
+      border: 1px solid #d9e3ef;
+      padding: 22px;
+    }
+
+    .booking-card h4 {
+      margin: 0 0 8px;
+      font-size: 25px;
+      letter-spacing: -.05em;
+    }
+
+    .booking-card p {
+      color: #64748b;
+      margin: 0 0 16px;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .price-alert {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      border-radius: 16px;
+      padding: 13px;
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .appointment-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .appointment-option {
+      border: 1px solid #dbe5ef;
+      border-radius: 16px;
+      padding: 14px;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .appointment-option strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .appointment-option span {
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .appointment-price {
+      font-weight: 900;
+      color: #0f766e;
+      white-space: nowrap;
+    }
+
+    .calendar-mock {
+      background: rgba(255,255,255,.065);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+    }
+
+    .calendar-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-weight: 900;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .slot {
+      background: rgba(255,255,255,.085);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .slot.selected {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #06101d;
+    }
+
+    .booking-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .channel-card {
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: rgba(255,255,255,.06);
+      padding: 24px;
+    }
+
+    .channel-card h3 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      letter-spacing: -.04em;
+    }
+
+    .channel-card p {
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0 0 15px;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .metric {
+      background: rgba(255,255,255,.075);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 20px;
+      letter-spacing: -.04em;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+
+    @media (max-width: 940px) {
+      .hero-grid, .split, .grid-3, .pricing, .flow, .showcase-grid, .channel-grid, .comms-grid, .crm-dashboard, .booking-demo {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .showcase-tabs { grid-template-columns: 1fr 1fr; }
+
+      .crm-board { grid-template-columns: repeat(4, 165px); }
+
+      .mini-sections, .metric-row { grid-template-columns: 1fr; }
+
+      .proof-row {
+        grid-template-columns: 1fr;
+      }
+
+      .price-card.featured {
+        transform: none;
+      }
+
+      .hero {
+        padding-top: 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">D</span>
+        <span>DentalCapt Bizkaia</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#sistema">Sistema</a>
+        <a href="#demo">Demo</a>
+        <a href="#planes">Planes</a>
+        <a href="#contacto" class="btn btn-primary">Ver propuesta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> Solución local para clínicas dentales de Bizkaia</div>
+          <h1>Más pacientes para tu clínica dental. <span class="gradient">Sin vender humo.</span></h1>
+          <p>
+            Un sistema práctico de captación local basado en Google, reseñas, landings por tratamiento,
+            WhatsApp y seguimiento comercial para convertir búsquedas reales en citas.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demo">Ver demo del sistema</a>
+            <a class="btn btn-secondary" href="#planes">Ver paquetes</a>
+          </div>
+
+          <div class="proof-row">
+            <div class="mini-stat">
+              <strong>Google</strong>
+              <span>captación por intención real de búsqueda</span>
+            </div>
+            <div class="mini-stat">
+              <strong>Meta</strong>
+              <span>demanda latente en Instagram y Facebook</span>
+            </div>
+            <div class="mini-stat">
+              <strong>CRM</strong>
+              <span>seguimiento para no perder oportunidades</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-card">
+          <div class="demo-top">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="mockup">
+            <div class="gbp-card">
+              <div class="clinic-img"></div>
+              <div class="stars">★★★★★ <span style="color:#536477;font-weight:800;">4,8 · 186 reseñas</span></div>
+              <h3>Clínica Dental Bilbao Centro</h3>
+              <p>Implantes, ortodoncia invisible, estética dental y urgencias. Primera valoración sin compromiso.</p>
+              <div class="map-buttons">
+                <div>Llamar</div>
+                <div>Cómo llegar</div>
+                <div>WhatsApp</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sistema">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">El problema</div>
+          <h2>Muchas clínicas no tienen un sistema de captación. Tienen piezas sueltas.</h2>
+          <p>
+            Una web antigua, una ficha de Google poco trabajada, pocas reseñas, campañas sin landing
+            y contactos que se pierden porque nadie los sigue a tiempo.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon">📍</div>
+            <h3>Google Maps desaprovechado</h3>
+            <p>La mayoría de pacientes comparan clínicas desde Google. Si la ficha no convence, la cita se va a otra clínica.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🦷</div>
+            <h3>Tratamientos sin páginas propias</h3>
+            <p>No es lo mismo vender “dentista” que vender “implantes en Bilbao” o “ortodoncia invisible en Getxo”.</p>
+          </div>
+          <div class="card">
+            <div class="icon">📞</div>
+            <h3>Seguimiento débil</h3>
+            <p>El lead dental es caliente, pero también impaciente. Si no se responde rápido, suele contactar con otra clínica.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="container split">
+        <div>
+          <div class="section-head">
+            <div class="kicker">La solución</div>
+            <h2>Un sistema completo para captar y convertir pacientes locales.</h2>
+            <p>
+              No vendemos “posts”. Vendemos una estructura clara para que una clínica dental sea más visible,
+              genere confianza y convierta mejor las solicitudes de información.
+            </p>
+          </div>
+
+          <div class="before-after">
+            <div class="ba-card">
+              <h3>Antes</h3>
+              <ul>
+                <li>Web genérica que no convierte.</li>
+                <li>Pocas reseñas recientes.</li>
+                <li>Sin campañas por tratamiento.</li>
+                <li>Contactos repartidos entre email, llamadas y WhatsApp.</li>
+              </ul>
+            </div>
+            <div class="ba-card after">
+              <h3>Después</h3>
+              <ul>
+                <li>Landing específica por tratamiento rentable.</li>
+                <li>Google Business optimizado y activo.</li>
+                <li>Solicitudes centralizadas y avisos a recepción.</li>
+                <li>Seguimiento básico para no perder oportunidades.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-panel">
+          <h3>Demo de flujo de captación</h3>
+          <div class="lead-box">
+            <strong>1. Paciente busca en Google</strong>
+            <span>“implantes dentales en Bilbao”</span>
+            <div class="tag">Intención alta</div>
+          </div>
+          <div class="lead-box">
+            <strong>2. Entra en una landing específica</strong>
+            <span>Lee beneficios, ve reseñas, fotos, ubicación y solicita valoración.</span>
+            <div class="tag">Página por tratamiento</div>
+          </div>
+          <div class="lead-box">
+            <strong>3. Contacta por WhatsApp o formulario</strong>
+            <span>Recepción recibe aviso inmediato con el tratamiento de interés.</span>
+            <div class="tag">Respuesta rápida</div>
+          </div>
+          <div class="lead-box">
+            <strong>4. Se registra el seguimiento</strong>
+            <span>Estado: nuevo lead, contactado, cita agendada, presupuesto, cerrado.</span>
+            <div class="tag">Control comercial</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Qué incluye</div>
+          <h2>El paquete que una clínica entiende y puede comprar.</h2>
+        </div>
+
+        <div class="flow">
+          <div class="step">
+            <div class="step-number">01</div>
+            <strong>Auditoría local</strong>
+            <span>Revisión de web, Google, competencia cercana, reseñas y visibilidad por zona.</span>
+          </div>
+          <div class="step">
+            <div class="step-number">02</div>
+            <strong>Google Business</strong>
+            <span>Optimización de ficha, servicios, fotos, publicaciones, FAQs y llamadas a la acción.</span>
+          </div>
+          <div class="step">
+            <div class="step-number">03</div>
+            <strong>Landings dentales</strong>
+            <span>Páginas para implantes, ortodoncia invisible, urgencias, estética o el servicio prioritario.</span>
+          </div>
+          <div class="step">
+            <div class="step-number">04</div>
+            <strong>Captación local</strong>
+            <span>Campañas en Google para demanda activa y Meta Ads para generar demanda visual en Bizkaia.</span>
+          </div>
+          <div class="step">
+            <div class="step-number">05</div>
+            <strong>Seguimiento</strong>
+            <span>Formulario, reserva online con precio visible, WhatsApp, emails automáticos, avisos a recepción y CRM.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="showcase">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Demo visual</div>
+          <h2>Así se vería el sistema completo por dentro.</h2>
+          <p>
+            Esta sección está pensada para enseñarla en una reunión: no explica teoría, enseña piezas concretas.
+            Una landing tipo, una campaña de Google, una campaña de Meta, un formulario y un CRM sencillo.
+          </p>
+        </div>
+
+        <div class="showcase-tabs">
+          <div class="tab-pill">Landing</div>
+          <div class="tab-pill">Google Ads</div>
+          <div class="tab-pill">Meta Ads</div>
+          <div class="tab-pill">Formulario</div>
+          <div class="tab-pill">Citas</div>
+          <div class="tab-pill">CRM</div>
+          <div class="tab-pill">Emails</div>
+        </div>
+
+        <div class="showcase-grid">
+          <div class="visual-window">
+            <div class="window-bar">
+              <span>Landing tipo · Implantes dentales en Bilbao</span>
+              <div class="window-dots"><span></span><span></span><span></span></div>
+            </div>
+            <div class="visual-body">
+              <div class="mini-landing">
+                <div class="mini-hero">
+                  <h4>Implantes dentales en Bilbao con valoración inicial</h4>
+                  <p>Recupera tu sonrisa con un equipo cercano, tecnología avanzada y financiación flexible.</p>
+                  <div class="mini-cta-row">
+                    <span class="mini-cta">Pedir valoración</span>
+                    <span class="mini-cta light">Escribir por WhatsApp</span>
+                  </div>
+                </div>
+                <div class="mini-sections">
+                  <div class="mini-section"><strong>Confianza</strong>Reseñas, equipo, fotos reales y trato cercano.</div>
+                  <div class="mini-section"><strong>Tratamiento</strong>Explicación simple del proceso y beneficios.</div>
+                  <div class="mini-section"><strong>Cita</strong>CTA claro para solicitar valoración sin compromiso.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-window">
+            <div class="window-bar">
+              <span>Formulario tipo</span>
+              <div class="window-dots"><span></span><span></span><span></span></div>
+            </div>
+            <div class="visual-body">
+              <div class="form-mock">
+                <h4>Solicita tu valoración</h4>
+                <p>Déjanos tus datos y te llamamos para orientarte.</p>
+                <div class="field">Nombre y apellidos</div>
+                <div class="field">Teléfono</div>
+                <div class="field">Tratamiento de interés: Implantes</div>
+                <div class="field">Zona: Bilbao / Getxo / Barakaldo...</div>
+                <div class="field">¿Cuándo prefieres que te llamemos?</div>
+                <div class="form-button">Enviar solicitud</div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="visual-window" style="grid-column: 1 / -1;">
+            <div class="window-bar">
+              <span>Gestión de citas online tipo · con precio y expectativas claras</span>
+              <div class="window-dots"><span></span><span></span><span></span></div>
+            </div>
+            <div class="visual-body">
+              <div class="booking-demo">
+                <div class="booking-card">
+                  <h4>Reserva tu cita</h4>
+                  <p>Antes de elegir hora, el paciente ve claramente qué tipo de cita está solicitando y si tiene coste.</p>
+
+                  <div class="price-alert">
+                    Importante: la reserva online no sustituye el diagnóstico médico. El precio final del tratamiento
+                    se confirma tras valoración en clínica.
+                  </div>
+
+                  <div class="appointment-options">
+                    <div class="appointment-option">
+                      <div>
+                        <strong>Primera valoración de implantes</strong>
+                        <span>Revisión inicial y orientación del caso</span>
+                      </div>
+                      <div class="appointment-price">0€</div>
+                    </div>
+                    <div class="appointment-option">
+                      <div>
+                        <strong>Urgencia dental</strong>
+                        <span>Dolor, rotura, inflamación o molestia aguda</span>
+                      </div>
+                      <div class="appointment-price">Desde 45€</div>
+                    </div>
+                    <div class="appointment-option">
+                      <div>
+                        <strong>Limpieza dental</strong>
+                        <span>Higiene profesional con cita cerrada</span>
+                      </div>
+                      <div class="appointment-price">Desde 55€</div>
+                    </div>
+                  </div>
+
+                  <div class="form-button">Continuar con la reserva</div>
+                </div>
+
+                <div class="calendar-mock">
+                  <div class="calendar-head">
+                    <span>Disponibilidad</span>
+                    <span>Junio 2026</span>
+                  </div>
+                  <div class="calendar-grid">
+                    <div class="slot">Lun 17 · 10:00</div>
+                    <div class="slot selected">Lun 17 · 17:30</div>
+                    <div class="slot">Mar 18 · 09:30</div>
+                    <div class="slot">Mar 18 · 12:00</div>
+                    <div class="slot">Mié 19 · 16:00</div>
+                    <div class="slot">Jue 20 · 18:15</div>
+                    <div class="slot">Vie 21 · 10:30</div>
+                    <div class="slot">Vie 21 · 13:00</div>
+                    <div class="slot">Vie 21 · 17:00</div>
+                  </div>
+                  <div class="booking-note">
+                    La clínica puede decidir qué citas se pueden reservar online y cuáles requieren llamada previa:
+                    por ejemplo, valoración gratuita online, urgencias con precio desde, y tratamientos complejos bajo contacto.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="visual-window">
+            <div class="window-bar">
+              <span>Google Ads tipo · búsqueda local</span>
+              <div class="window-dots"><span></span><span></span><span></span></div>
+            </div>
+            <div class="visual-body">
+              <div class="ad-preview">
+                <div class="google-label">Anuncio · www.clinicademo.eus/implantes-bilbao</div>
+                <div class="ad-title">Implantes dentales en Bilbao | Valoración inicial</div>
+                <div class="ad-url">clinicademo.eus › implantes-dentales-bilbao</div>
+                <div class="ad-copy">
+                  Recupera tu sonrisa con un equipo dental cercano. Diagnóstico, financiación flexible
+                  y atención personalizada en Bilbao. Pide tu cita.
+                </div>
+                <div class="ad-links">
+                  <div>Precios orientativos</div>
+                  <div>Cómo llegar</div>
+                  <div>Opiniones pacientes</div>
+                  <div>Urgencias dentales</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-window">
+            <div class="window-bar">
+              <span>Meta Ads tipo · Instagram/Facebook</span>
+              <div class="window-dots"><span></span><span></span><span></span></div>
+            </div>
+            <div class="visual-body">
+              <div class="meta-phone">
+                <div class="phone-screen">
+                  <div class="ig-top">
+                    <span>clinicademo_bilbao</span>
+                    <span>•••</span>
+                  </div>
+                  <div class="ad-image"></div>
+                  <div class="ig-content">
+                    <div class="sponsored">Publicidad</div>
+                    <strong>¿Te falta una pieza dental?</strong>
+                    <p>Agenda una valoración inicial en Bilbao y resuelve tus dudas con un equipo cercano.</p>
+                    <div class="ig-button">Solicitar información</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-window" style="grid-column: 1 / -1;">
+            <div class="window-bar">
+              <span>CRM tipo · seguimiento de oportunidades</span>
+              <div class="window-dots"><span></span><span></span><span></span></div>
+            </div>
+            <div class="visual-body">
+              <div class="crm-dashboard">
+                <div class="crm-sidebar">
+                  <div class="crm-kpi">
+                    <strong>42</strong>
+                    <span>leads este mes</span>
+                  </div>
+                  <div class="crm-kpi">
+                    <strong>18</strong>
+                    <span>citas agendadas</span>
+                  </div>
+                  <div class="crm-kpi">
+                    <strong>7</strong>
+                    <span>presupuestos pendientes de seguimiento</span>
+                  </div>
+
+                  <div class="crm-patient-card">
+                    <h4>Ane L. · Implantes</h4>
+                    <p>
+                      Lead de Google Ads. Ha visto la landing de implantes, ha pedido valoración
+                      y prefiere llamada por la tarde.
+                    </p>
+                    <div class="crm-actions">
+                      <span class="crm-action">Llamar</span>
+                      <span class="crm-action">WhatsApp</span>
+                      <span class="crm-action">Agendar cita</span>
+                      <span class="crm-action">Enviar info</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="crm-timeline">
+                  <div class="timeline-row">
+                    <div class="timeline-time">Hoy · 09:42</div>
+                    <div class="timeline-main">
+                      <strong>Nuevo formulario recibido</strong>
+                      <span>Tratamiento: implantes · Zona: Bilbao · Origen: Google Ads</span>
+                    </div>
+                    <div class="timeline-status">Nuevo</div>
+                  </div>
+                  <div class="timeline-row">
+                    <div class="timeline-time">Hoy · 09:43</div>
+                    <div class="timeline-main">
+                      <strong>Email de confirmación enviado</strong>
+                      <span>“Hemos recibido tu solicitud. Te llamaremos para orientarte.”</span>
+                    </div>
+                    <div class="timeline-status">Automático</div>
+                  </div>
+                  <div class="timeline-row">
+                    <div class="timeline-time">Hoy · 09:44</div>
+                    <div class="timeline-main">
+                      <strong>Aviso enviado a recepción</strong>
+                      <span>Prioridad alta: lead de tratamiento de alto valor.</span>
+                    </div>
+                    <div class="timeline-status">Equipo</div>
+                  </div>
+                  <div class="timeline-row">
+                    <div class="timeline-time">Hoy · 17:30</div>
+                    <div class="timeline-main">
+                      <strong>Llamada programada</strong>
+                      <span>Preferencia indicada por paciente: tarde.</span>
+                    </div>
+                    <div class="timeline-status">Pendiente</div>
+                  </div>
+                  <div class="timeline-row">
+                    <div class="timeline-time">+24 h</div>
+                    <div class="timeline-main">
+                      <strong>Recordatorio si no se consigue contacto</strong>
+                      <span>WhatsApp/email de recuperación para no perder la oportunidad.</span>
+                    </div>
+                    <div class="timeline-status">Secuencia</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-window" style="grid-column: 1 / -1;">
+            <div class="window-bar">
+              <span>Emails, WhatsApp y seguimiento tipo · conversión y recuperación</span>
+              <div class="window-dots"><span></span><span></span><span></span></div>
+            </div>
+            <div class="visual-body">
+              <div class="comms-grid">
+                <div>
+                  <div class="email-mock">
+                    <div class="email-head">Para: ane@email.com · Asunto: Tu valoración dental en Bilbao</div>
+                    <div class="email-body">
+                      <h4>Hola Ane, hemos recibido tu solicitud</h4>
+                      <p>
+                        Gracias por contactar con Clínica Demo. Hemos visto que estás interesada en implantes dentales.
+                        Nuestro equipo te llamará para resolver tus dudas y proponerte una primera valoración.
+                      </p>
+                      <p>
+                        Mientras tanto, puedes consultar cómo trabajamos, ver opiniones de pacientes y preparar tus preguntas.
+                      </p>
+                      <span class="email-button">Confirmar preferencia de llamada</span>
+                    </div>
+                  </div>
+
+                  <div style="height:14px;"></div>
+
+                  <div class="whatsapp-mock">
+                    <div class="wa-bubble">
+                      Hola Ane 👋 Somos Clínica Demo. Hemos recibido tu solicitud sobre implantes dentales.
+                      ¿Te viene bien que te llamemos hoy?
+                    </div>
+                    <div class="wa-bubble green">
+                      Sí, mejor por la tarde.
+                    </div>
+                    <div class="wa-bubble">
+                      Perfecto. Te llamamos entre las 17:00 y las 19:00. Gracias 😊
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sequence">
+                  <div class="sequence-item">
+                    <div class="sequence-time">0 min</div>
+                    <div>
+                      <strong>Confirmación inmediata</strong>
+                      <span>Email o WhatsApp automático al recibir el formulario. El paciente siente que la clínica responde rápido.</span>
+                    </div>
+                  </div>
+                  <div class="sequence-item">
+                    <div class="sequence-time">24 h</div>
+                    <div>
+                      <strong>Recordatorio si no responde</strong>
+                      <span>Mensaje corto para retomar la conversación y facilitar llamada o WhatsApp.</span>
+                    </div>
+                  </div>
+                  <div class="sequence-item">
+                    <div class="sequence-time">3 días</div>
+                    <div>
+                      <strong>Prueba social</strong>
+                      <span>Email con reseñas, casos, explicación del tratamiento y beneficios de acudir a valoración.</span>
+                    </div>
+                  </div>
+                  <div class="sequence-item">
+                    <div class="sequence-time">7 días</div>
+                    <div>
+                      <strong>Recuperación de presupuesto</strong>
+                      <span>Seguimiento para pacientes que pidieron información o presupuesto pero no cerraron cita.</span>
+                    </div>
+                  </div>
+                  <div class="sequence-item">
+                    <div class="sequence-time">Post visita</div>
+                    <div>
+                      <strong>Solicitud de reseña</strong>
+                      <span>Mensaje amable con enlace directo a Google para mejorar reputación local.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="channel-grid">
+          <div class="channel-card">
+            <h3>Google Ads: captar demanda activa</h3>
+            <p>
+              Para personas que ya están buscando solución: urgencias, implantes, ortodoncia invisible,
+              blanqueamiento o clínica dental cerca.
+            </p>
+            <div class="metric-row">
+              <div class="metric"><strong>Alta</strong><span>intención</span></div>
+              <div class="metric"><strong>Local</strong><span>por municipio</span></div>
+              <div class="metric"><strong>Directo</strong><span>a landing</span></div>
+            </div>
+          </div>
+
+          <div class="channel-card">
+            <h3>Meta Ads: generar demanda latente</h3>
+            <p>
+              Para impactar a personas de Bizkaia por zona, edad e intereses con creatividades visuales:
+              estética dental, miedo al dentista, financiación, sonrisa, familia o salud.
+            </p>
+            <div class="metric-row">
+              <div class="metric"><strong>Visual</strong><span>antes/después</span></div>
+              <div class="metric"><strong>Social</strong><span>confianza</span></div>
+              <div class="metric"><strong>Lead</strong><span>formulario rápido</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planes">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Paquetes</div>
+          <h2>Tres formas de venderlo según madurez de la clínica.</h2>
+          <p>Precios orientativos para validar con mercado y ajustar según alcance, inversión publicitaria y número de tratamientos.</p>
+        </div>
+
+        <div class="pricing">
+          <div class="price-card">
+            <h3>Starter Local</h3>
+            <p>Para clínicas que necesitan ordenar su presencia digital y empezar a captar mejor.</p>
+            <div class="price">790€ <small>setup</small></div>
+            <div class="price">390€ <small>/mes</small></div>
+            <ul>
+              <li>Auditoría local inicial</li>
+              <li>Optimización Google Business</li>
+              <li>1 landing de tratamiento</li>
+              <li>Formulario + WhatsApp</li>
+              <li>Cita online opcional con precio visible</li>
+              <li>Informe mensual básico</li>
+            </ul>
+          </div>
+
+          <div class="price-card featured">
+            <div class="badge">Recomendado</div>
+            <h3>Growth Dental</h3>
+            <p>Para clínicas que quieren campañas, leads y seguimiento comercial más serio.</p>
+            <div class="price">1.500€ <small>setup</small></div>
+            <div class="price">750€ <small>/mes</small></div>
+            <ul>
+              <li>Todo Starter</li>
+              <li>Hasta 3 landings por tratamiento</li>
+              <li>Campañas Google Ads locales</li>
+              <li>Campañas Meta Ads básicas</li>
+              <li>Sistema de reseñas</li>
+              <li>Registro y seguimiento de leads</li>
+              <li>Gestión de citas online</li>
+              <li>Reporting mensual de captación</li>
+            </ul>
+          </div>
+
+          <div class="price-card">
+            <h3>Premium Clínica</h3>
+            <p>Para clínicas con alto ticket que quieren escalar varios tratamientos.</p>
+            <div class="price">2.500€ <small>setup</small></div>
+            <div class="price">1.200€ <small>/mes</small></div>
+            <ul>
+              <li>Todo Growth</li>
+              <li>Landings adicionales</li>
+              <li>Campañas Google + Meta por zonas de Bizkaia</li>
+              <li>Recuperación de presupuestos</li>
+              <li>Dashboard comercial</li>
+              <li>Reunión mensual estratégica</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container grid-3">
+        <div class="card">
+          <div class="icon">⭐</div>
+          <h3>Sistema de reseñas</h3>
+          <p>Después de una visita, el paciente recibe un enlace directo para dejar reseña. Simple, medible y muy útil para competir en Google.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💬</div>
+          <h3>WhatsApp + email</h3>
+          <p>Confirmación inmediata, recordatorios, recuperación de presupuestos y solicitud de reseñas tras la visita.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📊</div>
+          <h3>Control de oportunidades</h3>
+          <p>La clínica sabe cuántos contactos entran, de qué tratamiento, en qué estado están y cuáles se han convertido en cita.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="cta">
+      <div class="container">
+        <h2>Una clínica dental no necesita más seguidores. Necesita más pacientes que pidan cita.</h2>
+        <p>
+          DentalCapt Bizkaia es una propuesta paquetizada para vender a clínicas dentales locales:
+          clara, entendible, con ROI fácil de explicar y sin depender de tecnología compleja.
+        </p>
+        <a class="btn btn-primary" href="mailto:hola@iberikonsulting.com?subject=Demo%20DentalCapt%20Bizkaia">Solicitar demo comercial</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>DentalCapt Bizkaia · Demo de producto para IBERIKONSULTING</span>
+      <span>Captación local · Google · Meta · Email · WhatsApp · CRM</span>
+    </div>
+  </footer>
+</body>
+</html>
